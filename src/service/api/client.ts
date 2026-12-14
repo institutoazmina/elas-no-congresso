@@ -58,6 +58,8 @@ const localPreviewData = (path: string, params: Record<string, string | number |
       text: 'Quer saber quando uma nova proposta sobre gênero é apresentada, ou quando algo de muita importância avança? A gente te avisa!',
       cta_text: 'Saiba mais',
       cta_url: '/alertas',
+      terms_label: 'Termos de Uso',
+      terms_url: '',
       social_links: [
         { icon: 'instagram', label: 'Instagram da AzMina', url: 'https://instagram.com/revistaazmina' },
         { icon: 'tiktok', label: 'TikTok da AzMina', url: 'https://www.tiktok.com/@revistaazmina' },
