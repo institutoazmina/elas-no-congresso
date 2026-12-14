@@ -58,8 +58,8 @@ const localPreviewData = (path: string, params: Record<string, string | number |
       text: 'Quer saber quando uma nova proposta sobre gênero é apresentada, ou quando algo de muita importância avança? A gente te avisa!',
       cta_text: 'Saiba mais',
       cta_url: '/alertas',
-      terms_label: 'Termos de Uso',
-      terms_url: '',
+      terms_label: 'TERMOS DE USO',
+      terms_url: 'https://azmina.com.br/wp-content/uploads/2026/12/Termos-de-uso-dos-Sites-Dez-de-2026-Instituto-AzMina-1.pdf?utm_source=elasnocongresso&utm_medium=site&utm_campaign=atualizacao2026',
       social_links: [
         { icon: 'instagram', label: 'Instagram da AzMina', url: 'https://instagram.com/revistaazmina' },
         { icon: 'tiktok', label: 'TikTok da AzMina', url: 'https://www.tiktok.com/@revistaazmina' },
