@@ -126,6 +126,8 @@ export type FooterAlertsContent = {
   text: string;
   cta_text: string;
   cta_url: string;
+  terms_label: string;
+  terms_url: string;
   social_links: { icon: FooterSocialIcon; label: string; url: string }[];
   funders: { name: string; logo_url: string }[];
 };

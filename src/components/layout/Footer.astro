@@ -22,10 +22,11 @@ const socialIcons = { instagram, tiktok, substack, youtube, github, bluesky, lin
 <footer class="
     site-footer tw:w-full tw:text-white tw:[&_h2]:m-0 tw:[&_p]:m-0
 ">
-    <CuttingMat as="div" class="
-        site-footer__main tw:flex tw:w-full tw:h-90 tw:items-start tw:justify-between tw:py-6 tw:px-12 tw:max-md:h-auto tw:max-md:flex-col
+    <CuttingMat as="div" class={`
+        site-footer__main tw:flex tw:w-full ${footerAlerts.terms_url ? "tw:min-h-90 tw:max-md:min-h-0" : "tw:h-90 tw:max-md:h-auto"}
+        tw:items-start tw:justify-between tw:py-6 tw:px-12 tw:max-md:flex-col
         tw:max-md:justify-start tw:max-md:gap-8 tw:max-md:py-8 tw:max-md:px-6
-    ">
+    `}>
         <a class="
             site-footer__alerts tw:flex tw:w-105 tw:flex-col tw:items-start tw:gap-7.5 tw:overflow-clip tw:text-inherit
             tw:no-underline tw:p-8 tw:[&_h2]:text-white tw:[&_h2]:font-display tw:[&_h2]:text-2xl tw:[&_h2]:font-bold
@@ -45,13 +46,13 @@ const socialIcons = { instagram, tiktok, substack, youtube, github, bluesky, lin
             `}>{footerAlerts.cta_text}</span>
         </a>
 
-        <section class="
-            site-footer__identity tw:flex tw:w-67 tw:flex-col tw:items-start tw:gap-16 tw:p-8 tw:[&>a]:block tw:[&>a]:w-51
-            tw:[&>a]:h-24 tw:max-md:w-full tw:max-md:gap-4 tw:max-md:p-0 tw:[&_>_a_img]:block tw:[&_>_a_img]:w-51
+        <div class={`
+            site-footer__identity tw:flex tw:w-67 tw:flex-col tw:items-start ${footerAlerts.terms_url ? "tw:gap-6" : "tw:gap-16"} tw:p-8
+            tw:max-md:w-full tw:max-md:gap-4 tw:max-md:p-0 tw:[&_>_a_img]:block tw:[&_>_a_img]:w-51
             tw:[&_>_a_img]:h-24
-        " aria-labelledby="footer-social-title">
+        `}>
             <a class="
-                tw:bg-white tw:[-webkit-mask:var(--site-footer-elas-logo)_center_/_contain_no-repeat]
+                tw:block tw:w-51 tw:h-24 tw:bg-white tw:[-webkit-mask:var(--site-footer-elas-logo)_center_/_contain_no-repeat]
                 tw:[mask:var(--site-footer-elas-logo)_center_/_contain_no-repeat] tw:[transition:background-color_0.4s_ease]
                 tw:hover:bg-[#4745e8] tw:focus-visible:outline-2 tw:focus-visible:outline-current
                 tw:focus-visible:outline-offset-[4px]
@@ -60,19 +61,24 @@ const socialIcons = { instagram, tiktok, substack, youtube, github, bluesky, lin
                 aria-label="Elas no Congresso"
                 style={`--site-footer-elas-logo: url("${elasLogo.src}")`}
             ></a>
-            <div class="
+            {footerAlerts.terms_url && (
+                <a class="tw:font-sans tw:text-base tw:text-inherit tw:underline tw:underline-offset-4 tw:focus-visible:outline-2 tw:focus-visible:outline-current tw:focus-visible:outline-offset-[4px]" href={footerAlerts.terms_url} target="_blank" rel="noopener noreferrer">
+                    {footerAlerts.terms_label}<span class="tw:sr-only"> (abre em nova aba)</span>
+                </a>
+            )}
+            <section class="
                 site-footer__social tw:[&_h2]:text-white tw:[&_h2]:font-display tw:[&_h2]:text-2xl tw:[&_h2]:font-bold
                 tw:[&_h2]:[font-variation-settings:'wdth'_75] tw:[&_h2]:leading-8 tw:[&_h2]:uppercase tw:[&_h2]:whitespace-nowrap
                 tw:flex tw:flex-col tw:items-start tw:gap-4 tw:max-md:gap-4
-            ">
+            " aria-labelledby="footer-social-title">
                 <h2 class="" id="footer-social-title">Siga AzMina</h2>
                 <nav class="tw:grid  tw:grid-cols-8 tw:md:grid-cols-4 tw:gap-6" aria-label="Redes sociais da AzMina">
                     {footerAlerts.social_links.map((link) => (
                         <a class="tw:block tw:w-6 tw:h-6 tw:focus-visible:outline-2 tw:focus-visible:outline-current tw:focus-visible:outline-offset-[4px] tw:hover:opacity-72" href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label}><Image class="tw:block tw:w-6 tw:h-6" src={socialIcons[link.icon]} alt="" /></a>
                     ))}
                 </nav>
-            </div>
-        </section>
+            </section>
+        </div>
     </CuttingMat>
 
     <section class="
